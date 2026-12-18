@@ -1,5 +1,5 @@
 """data/ の内容から、個別ページ・一覧・sitemap.xml を作り直す"""
-import re,glob,json,os,sys,html
+import re,glob,json,os,sys,html,subprocess
 from PIL import Image,ImageDraw,ImageFont,ImageOps
 BASE='https://minase-marine.github.io/minase-fish/'
 SEASONS='春夏秋冬'
@@ -20,7 +20,7 @@ def add_photos():
         m=re.fullmatch(r'([a-z0-9-]+)-(\d+)\.(jpe?g|png)',os.path.basename(src),re.I)
         if not m: sys.exit(f'写真ファイル名の形式が正しくありません: {os.path.basename(src)}（例: scomber-1.jpg のように「英数字-番号.jpg」にしてください）')
         im=ImageOps.exif_transpose(Image.open(src)).convert('RGB'); im.thumbnail((640,640))
-        fonts=glob.glob('/usr/share/fonts/**/*CJK*.ttc',recursive=True)
+        fonts=glob.glob('/usr/share/fonts/**/*CJK*.ttc',recursive=True)+glob.glob('/System/Library/Fonts/Hiragino*.ttc')+glob.glob('/System/Library/Fonts/Supplemental/*Gothic*')
         if not fonts: sys.exit('日本語フォントがありません（GitHub Actionsで実行してください）')
         d=ImageDraw.Draw(im); d.text((im.width-8,im.height-8),'© 水無瀬',font=ImageFont.truetype(fonts[0],18),fill='white',anchor='rd',stroke_width=1,stroke_fill='black')
         out=f'images/{m[1]}-{m[2]}'
