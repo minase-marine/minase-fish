@@ -1,0 +1,26 @@
+/* メンダコのマスコット（装飾用）
+   ・タップや選択は通過するので、検索や一覧の操作を邪魔しません
+   ・動きは transform だけで、ページのレイアウトには影響しません */
+.mascot{--ms:clamp(64px,17vw,112px);position:fixed;inset:0;z-index:5;overflow:hidden;pointer-events:none}
+.mm-y{position:absolute;left:0;top:52%;width:var(--ms);will-change:transform;animation:mm-y 23s ease-in-out infinite alternate}
+.mm-x{width:var(--ms);will-change:transform;animation:mm-x 90s ease-in-out infinite}
+.mm-img{display:block;width:var(--ms);height:auto;animation:mm-bob 3.8s ease-in-out infinite alternate;filter:drop-shadow(0 4px 8px rgba(0,8,18,.35))}
+/* 左右に泳ぎ、端でくるっと向きを変える */
+@keyframes mm-x{
+  0%{transform:translate3d(14px,0,0) scaleX(1)}
+  46%{transform:translate3d(calc(100vw - var(--ms) - 14px),0,0) scaleX(1)}
+  49.5%{transform:translate3d(calc(100vw - var(--ms) - 14px),0,0) scaleX(-1)}
+  95.5%{transform:translate3d(14px,0,0) scaleX(-1)}
+  99%,100%{transform:translate3d(14px,0,0) scaleX(1)}
+}
+/* ゆっくり上下にさまよう */
+@keyframes mm-y{from{transform:translate3d(0,-22vh,0)}to{transform:translate3d(0,14vh,0)}}
+/* ふわふわ揺れる */
+@keyframes mm-bob{from{transform:translateY(-7px) rotate(-3deg) scale(1)}to{transform:translateY(7px) rotate(3deg) scale(1.03)}}
+/* 「動きを減らす」設定のときは泳がず、右下に静止 */
+@media (prefers-reduced-motion:reduce){
+  .mm-y,.mm-x,.mm-img{animation:none}
+  .mm-y{top:auto;left:auto;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));width:56px}
+  .mm-x,.mm-img{width:56px}
+}
+@media print{.mascot{display:none}}
