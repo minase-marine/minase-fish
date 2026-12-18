@@ -1,26 +1,133 @@
-/* メンダコのマスコット（装飾用）
-   ・タップや選択は通過するので、検索や一覧の操作を邪魔しません
-   ・動きは transform だけで、ページのレイアウトには影響しません */
-.mascot{--ms:clamp(64px,17vw,112px);position:fixed;inset:0;z-index:5;overflow:hidden;pointer-events:none}
-.mm-y{position:absolute;left:0;top:52%;width:var(--ms);will-change:transform;animation:mm-y 23s ease-in-out infinite alternate}
-.mm-x{width:var(--ms);will-change:transform;animation:mm-x 90s ease-in-out infinite}
-.mm-img{display:block;width:var(--ms);height:auto;animation:mm-bob 3.8s ease-in-out infinite alternate;filter:drop-shadow(0 4px 8px rgba(0,8,18,.35))}
-/* 左右に泳ぎ、端でくるっと向きを変える */
-@keyframes mm-x{
-  0%{transform:translate3d(14px,0,0) scaleX(1)}
-  46%{transform:translate3d(calc(100vw - var(--ms) - 14px),0,0) scaleX(1)}
-  49.5%{transform:translate3d(calc(100vw - var(--ms) - 14px),0,0) scaleX(-1)}
-  95.5%{transform:translate3d(14px,0,0) scaleX(-1)}
-  99%,100%{transform:translate3d(14px,0,0) scaleX(1)}
+/* メンダコのマスコット */
+.mascot {
+  --ms: clamp(64px, 17vw, 112px);
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  overflow: hidden;
+  pointer-events: none;
 }
-/* ゆっくり上下にさまよう */
-@keyframes mm-y{from{transform:translate3d(0,-22vh,0)}to{transform:translate3d(0,14vh,0)}}
+
+/* 上下の移動 */
+.mm-y {
+  position: absolute;
+  left: 0;
+  top: 52%;
+  width: var(--ms);
+  will-change: transform;
+  animation: mm-y 23s ease-in-out infinite alternate;
+}
+
+/* 左右の移動 */
+.mm-x {
+  position: relative;
+  width: var(--ms);
+  will-change: transform;
+  animation: mm-x 90s ease-in-out infinite;
+}
+
+/* 画像だけ反転させる */
+.mm-face {
+  width: var(--ms);
+  animation: mm-face 90s ease-in-out infinite;
+}
+
+/* メンダコの画像 */
+.mm-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: auto;
+  cursor: pointer;
+  animation: mm-bob 3.8s ease-in-out infinite alternate;
+  filter: drop-shadow(0 4px 8px rgba(0,8,18,.35));
+}
+
+/* 吹き出し */
+.mm-bubble {
+  display: none;
+  position: absolute;
+  bottom: calc(100% + 12px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 220px;
+  padding: 12px 16px;
+  border-radius: 18px;
+  background: #fff;
+  color: #263746;
+  font-size: 14px;
+  line-height: 1.6;
+  box-shadow: 0 3px 12px rgba(0,0,0,.18);
+  z-index: 10;
+  pointer-events: none;
+}
+
+.mm-bubble.is-open {
+  display: block;
+}
+
+/* 左右の移動 */
+@keyframes mm-x {
+  0%, 99%, 100% {
+    transform: translateX(14px);
+  }
+  46%, 49.5% {
+    transform: translateX(calc(100vw - var(--ms) - 14px));
+  }
+  95.5% {
+    transform: translateX(14px);
+  }
+}
+
+/* 画像だけ向きを変える */
+@keyframes mm-face {
+  0%, 46%, 99%, 100% {
+    transform: scaleX(1);
+  }
+  49.5%, 95.5% {
+    transform: scaleX(-1);
+  }
+}
+
+/* 上下の移動 */
+@keyframes mm-y {
+  from { transform: translateY(-22vh); }
+  to { transform: translateY(14vh); }
+}
+
 /* ふわふわ揺れる */
-@keyframes mm-bob{from{transform:translateY(-7px) rotate(-3deg) scale(1)}to{transform:translateY(7px) rotate(3deg) scale(1.03)}}
-/* 「動きを減らす」設定のときは泳がず、右下に静止 */
-@media (prefers-reduced-motion:reduce){
-  .mm-y,.mm-x,.mm-img{animation:none}
-  .mm-y{top:auto;left:auto;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));width:56px}
-  .mm-x,.mm-img{width:56px}
+@keyframes mm-bob {
+  from {
+    transform: translateY(-7px) rotate(-3deg);
+  }
+  to {
+    transform: translateY(7px) rotate(3deg);
+  }
 }
-@media print{.mascot{display:none}}
+
+/* 動きを減らす設定 */
+@media (prefers-reduced-motion: reduce) {
+  .mm-y, .mm-x, .mm-face, .mm-img {
+    animation: none;
+  }
+
+  .mm-y {
+    top: auto;
+    left: auto;
+    right: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    width: 56px;
+  }
+
+  .mm-x, .mm-face, .mm-img {
+    width: 56px;
+  }
+}
+
+/* 印刷時は非表示 */
+@media print {
+  .mascot {
+    display: none;
+  }
+}
