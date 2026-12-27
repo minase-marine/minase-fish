@@ -385,15 +385,61 @@ def main():
                 f'</a></div></details>'
             )
 
-            main_ = (
-                f'<p><span class="chip">{f["ラベル"]}</span>'
-                f' <small>'
-                f'{("撮影 " + date) if date else ""}'
-                f'</small></p>\n'
-                f'{photos(f, "../", "")}\n'
-                f'{body(f)}\n'
-                f'{dl(f)}'
-            )
+            if slug == "tanakius-kitaharae":
+                photo_texts = [
+                    (
+                        "魚の表側",
+                        "目のある側は褐色で、細長く薄い体が特徴です。"
+                    ),
+                    (
+                        "魚の裏側",
+                        "裏側は白色をしています。表側と見比べてみましょう。"
+                    ),
+                    (
+                        "たくさんの柳がれい",
+                        "複数のヤナギムシガレイが並んだ様子です。"
+                    ),
+                    (
+                        "頭と内臓を取り除いた状態",
+                        "キッチンバサミを使い、頭と一緒に内臓を取り除きます。"
+                    ),
+                    (
+                        "ヤナギムシガレイの唐揚げ",
+                        "片栗粉をまぶして3〜4分ほど揚げ、一度取り出して冷まします。その後、きつね色になるまで二度揚げします。魚の大きさや油の温度に合わせ、中心まで十分に火を通してください。"
+                    ),
+                ]
+
+                photo_html = '<h2>ヤナギムシガレイの特徴</h2>'
+                for i, (heading, description) in enumerate(photo_texts, 1):
+                    image_path = f"images/{slug}-{i}.jpg"
+                    if i == 4:
+                        photo_html += '<h2>下処理と食べ方</h2>'
+                    if os.path.exists(image_path):
+                        photo_html += (
+                            f'<h2>{heading}</h2>'
+                            f'<img class="photo" src="../{image_path}" '
+                            f'alt="{heading}" loading="lazy" decoding="async">'
+                            f'<p>{description}</p>'
+                        )
+
+                main_ = (
+                    f'<p><span class="chip">{f["ラベル"]}</span>'
+                    f' <small>{("撮影 " + date) if date else ""}</small></p>'
+                    f'{body(f)}'
+                    f'{photo_html}'
+                    f'<h2>基本データ</h2>'
+                    f'{dl(f)}'
+                )
+            else:
+                main_ = (
+                    f'<p><span class="chip">{f["ラベル"]}</span>'
+                    f' <small>'
+                    f'{("撮影 " + date) if date else ""}'
+                    f'</small></p>\n'
+                    f'{photos(f, "../", "")}\n'
+                    f'{body(f)}\n'
+                    f'{dl(f)}'
+                )
 
             rel = ''.join(
                 f'<a href="{o["slug"]}.html">'
