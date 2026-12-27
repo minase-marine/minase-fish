@@ -409,14 +409,23 @@ def main():
                     ),
                 ]
 
-                photo_html = '<h2>ヤナギムシガレイの特徴</h2>'
+                raw_photos = ""
+                cooking_html = ""
+
                 for i, (heading, description) in enumerate(photo_texts, 1):
                     image_path = f"images/{slug}-{i}.jpg"
-                    if i == 4:
-                        photo_html += '<h2>下処理と食べ方</h2>'
-                    if os.path.exists(image_path):
-                        photo_html += (
-                            f'<h2>{heading}</h2>'
+
+                    if not os.path.exists(image_path):
+                        continue
+
+                    if i <= 3:
+                        raw_photos += (
+                            f'<img class="photo" src="../{image_path}" '
+                            f'alt="{heading}" loading="lazy" decoding="async">'
+                        )
+                    else:
+                        cooking_html += (
+                            f'<h3>{heading}</h3>'
                             f'<img class="photo" src="../{image_path}" '
                             f'alt="{heading}" loading="lazy" decoding="async">'
                             f'<p>{description}</p>'
@@ -425,8 +434,12 @@ def main():
                 main_ = (
                     f'<p><span class="chip">{f["ラベル"]}</span>'
                     f' <small>{("撮影 " + date) if date else ""}</small></p>'
+                    f'<h2>生のヤナギムシガレイ</h2>'
+                    f'{raw_photos}'
+                    f'<h2>特徴・豆知識</h2>'
                     f'{body(f)}'
-                    f'{photo_html}'
+                    f'<h2>調理工程</h2>'
+                    f'{cooking_html}'
                     f'<h2>基本データ</h2>'
                     f'{dl(f)}'
                 )
