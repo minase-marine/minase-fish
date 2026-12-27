@@ -226,6 +226,46 @@ def dl(f):
     )
 
 
+
+def make_description(f):
+    """解説から重複や不要な項目を除いて検索用説明文を生成する"""
+
+    from difflib import SequenceMatcher
+
+    sentences = []
+
+    for line in f['text']:
+        line = line.strip()
+
+        if line.startswith(('【', '感想:')):
+            break
+
+        for part in re.split(r'(?<=[。！？])', line):
+            part = part.strip()
+
+            if not part:
+                continue
+
+            duplicate = any(
+                SequenceMatcher(None, part, old).ratio() >= 0.55
+                for old in sentences
+            )
+
+            if not duplicate:
+                sentences.append(part)
+
+    result = ""
+
+    for sentence in sentences:
+        if len(result + sentence) > 155:
+            break
+        result += sentence
+
+    return html.escape(result)
+
+
+
+
 def main():
 
     fish = {}
@@ -366,7 +406,8 @@ def main():
 
             v = dict(
                 title=f['タイトル'],
-                desc=f['検索用説明'],
+                desc=make_description(f),
+                image=BASE + f'images/{slug}-1.jpg',
                 slug=slug,
                 name=n,
                 sci=f['sci'],
